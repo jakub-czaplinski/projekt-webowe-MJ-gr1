@@ -5,7 +5,7 @@ export interface Produkt {
   opis: string;
 }
 
-export interface WozekProdukt extends Produkt {
+export interface KoszykProdukt extends Produkt {
   ilosc: number;
 }
 
