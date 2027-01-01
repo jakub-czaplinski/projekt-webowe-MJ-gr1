@@ -6,7 +6,7 @@ export interface Produkt {
 }
 
 export interface KoszykProdukt extends Produkt {
-  ilosc: number;
+  quantity: number;
 }
 
 export const PIERWSZE_PRODUKTY: Produkt[] = [

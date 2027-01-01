@@ -1,24 +1,20 @@
 import { useState } from "react";
-import type { Produkt } from "../typy";
+import { PIERWSZE_PRODUKTY } from "../typy";
+import { useBasketContext } from "../basket/basket";
+import { useNavigate, useParams } from "react-router";
 
-interface StronaProduktuProps {
-  produkt: Produkt | undefined;
-  onDodajDoKoszyka: (produkt: Produkt, ilosc: number) => void;
-  onPowroc: () => void;
-}
-
-export function StronaProduktu({
-  produkt,
-  onDodajDoKoszyka,
-  onPowroc,
-}: StronaProduktuProps) {
+export function StronaProduktu() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { addingProducts, totalItems } = useBasketContext();
   const [ilosc, setIlosc] = useState<number>(1);
+  const produkt = PIERWSZE_PRODUKTY.find((p) => String(p.id) === id);
 
   if (!produkt) {
     return (
       <div>
         <p>Nie znaleziono produktu.</p>
-        <button type="button" onClick={onPowroc}>
+        <button type="button" onClick={() => navigate("/")}>
           Wróć do strony głównej
         </button>
       </div>
@@ -32,7 +28,11 @@ export function StronaProduktu({
 
   return (
     <div>
-      <button type="button" onClick={onPowroc}>
+      <p>
+        {" "}
+        W koszyku: <strong>{totalItems}</strong>szt.{" "}
+      </p>
+      <button type="button" onClick={() => navigate("/")}>
         Wróć do produktów
       </button>
 
@@ -53,7 +53,7 @@ export function StronaProduktu({
           <label>
             <button
               type="button"
-              onClick={() => onDodajDoKoszyka(produkt, ilosc)}
+              onClick={() => addingProducts(produkt, ilosc)}
             >
               Dodaj do koszyka
             </button>
