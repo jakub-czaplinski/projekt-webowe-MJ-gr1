@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
-import { useBasketContext } from "../basket/basket";
+import { useBasketContext } from "../basket/Basket";
 import { FIRST_PRODUCTS } from "../typy";
 
 export function ListOfProducts() {

@@ -1,6 +1,6 @@
 import { ProductPage } from "./pages/ProductPage";
 import { ListOfProducts } from "./components/ProductsList";
-import { Basket } from "./basket/basket";
+import { Basket } from "./basket/Basket";
 import { BrowserRouter, Route, Routes } from "react-router";
 
 export function App() {

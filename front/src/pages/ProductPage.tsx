@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FIRST_PRODUCTS } from "../typy";
-import { useBasketContext } from "../basket/basket";
+import { useBasketContext } from "../basket/Basket";
 import { useNavigate, useParams } from "react-router";
 
 export function ProductPage() {
