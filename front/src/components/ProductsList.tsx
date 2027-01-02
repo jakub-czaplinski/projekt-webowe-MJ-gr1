@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { useBasketContext } from "../basket/basket";
-import { PIERWSZE_PRODUKTY } from "../typy";
+import { FIRST_PRODUCTS } from "../typy";
 
-export function ListaProduktow() {
+export function ListOfProducts() {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [quantities, setQuantities] = useState<Record<number, number>>({});
@@ -11,17 +11,15 @@ export function ListaProduktow() {
 
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    if (!query) return PIERWSZE_PRODUKTY;
-    return PIERWSZE_PRODUKTY.filter((p) =>
-      p.nazwa.toLowerCase().includes(query),
-    );
+    if (!query) return FIRST_PRODUCTS;
+    return FIRST_PRODUCTS.filter((p) => p.name.toLowerCase().includes(query));
   }, [searchQuery]);
 
-  const changingQuantity = (produktId: number, rawVal: string) => {
+  const changingQuantity = (productId: number, rawVal: string) => {
     const parsed = Number(rawVal);
     setQuantities((prev) => ({
       ...prev,
-      [produktId]:
+      [productId]:
         Number.isFinite(parsed) && parsed >= 1 ? Math.floor(parsed) : 1,
     }));
   };
@@ -51,7 +49,7 @@ export function ListaProduktow() {
 
             return (
               <li key={produkt.id}>
-                <strong>{produkt.nazwa}</strong> - {produkt.cena} zł <br />
+                <strong>{produkt.name}</strong> - {produkt.price} zł <br />
                 <input
                   type="number"
                   min={1}

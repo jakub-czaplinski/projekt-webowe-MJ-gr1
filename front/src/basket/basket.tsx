@@ -5,20 +5,20 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { KoszykProdukt, Produkt } from "../typy";
+import type { BasketItems, Product } from "../typy";
 
 interface BasketContextValue {
-  basket: KoszykProdukt[];
-  addingProducts: (product: Produkt, quantity: number) => void;
+  basket: BasketItems[];
+  addingProducts: (product: Product, quantity: number) => void;
   totalItems: number;
 }
 
 const BasketContext = createContext<BasketContextValue | null>(null);
 
 export function Basket({ children }: { children: ReactNode }) {
-  const [basket, setBsaket] = useState<KoszykProdukt[]>([]);
+  const [basket, setBsaket] = useState<BasketItems[]>([]);
 
-  const addingProducts = (product: Produkt, quantity: number) => {
+  const addingProducts = (product: Product, quantity: number) => {
     const safeQuantity = Math.max(1, Math.floor(quantity));
 
     setBsaket((prevBasket) => {

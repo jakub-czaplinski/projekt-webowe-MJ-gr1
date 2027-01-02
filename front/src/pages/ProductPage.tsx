@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { PIERWSZE_PRODUKTY } from "../typy";
+import { FIRST_PRODUCTS } from "../typy";
 import { useBasketContext } from "../basket/basket";
 import { useNavigate, useParams } from "react-router";
 
-export function StronaProduktu() {
+export function ProductPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { addingProducts, totalItems } = useBasketContext();
-  const [ilosc, setIlosc] = useState<number>(1);
-  const produkt = PIERWSZE_PRODUKTY.find((p) => String(p.id) === id);
+  const [quantity, setQuantity] = useState<number>(1);
+  const product = FIRST_PRODUCTS.find((p) => String(p.id) === id);
 
-  if (!produkt) {
+  if (!product) {
     return (
       <div>
         <p>Nie znaleziono produktu.</p>
@@ -23,7 +23,9 @@ export function StronaProduktu() {
 
   const ZmienIlosc = (rawVal: string) => {
     const parsed = Number(rawVal);
-    setIlosc(Number.isFinite(parsed) && parsed >= 1 ? Math.floor(parsed) : 1);
+    setQuantity(
+      Number.isFinite(parsed) && parsed >= 1 ? Math.floor(parsed) : 1,
+    );
   };
 
   return (
@@ -36,24 +38,24 @@ export function StronaProduktu() {
         Wróć do produktów
       </button>
 
-      <h1>{produkt.nazwa}</h1>
+      <h1>{product.name}</h1>
       <p>
-        Cena: <strong>{produkt.cena} zł</strong>
+        Cena: <strong>{product.price} zł</strong>
       </p>
-      <p>{produkt.opis}</p>
+      <p>{product.desc}</p>
       <div>
         <label>
           Ilość:{" "}
           <input
             type="number"
             min={1}
-            value={ilosc}
+            value={quantity}
             onChange={(e) => ZmienIlosc(e.target.value)}
           />
           <label>
             <button
               type="button"
-              onClick={() => addingProducts(produkt, ilosc)}
+              onClick={() => addingProducts(product, quantity)}
             >
               Dodaj do koszyka
             </button>

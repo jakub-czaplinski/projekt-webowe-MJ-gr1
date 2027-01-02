@@ -1,20 +1,18 @@
-
-import { StronaProduktu } from "./pages/StronaProduktu";
-import { ListaProduktow } from "./components/ListaProduktow";
+import { ProductPage } from "./pages/ProductPage";
+import { ListOfProducts } from "./components/ProductsList";
 import { Basket } from "./basket/basket";
 import { BrowserRouter, Route, Routes } from "react-router";
 
 export function App() {
-
-  return(
+  return (
     <Basket>
-  <BrowserRouter>
-    <Routes>
-      <Route path="/" element={<ListaProduktow />} />
-      <Route path="/produkt/:id" element={<StronaProduktu />} />
-    </Routes>
-  </BrowserRouter>
-</Basket>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<ListOfProducts />} />
+          <Route path="/produkt/:id" element={<ProductPage />} />
+        </Routes>
+      </BrowserRouter>
+    </Basket>
   );
 }
 

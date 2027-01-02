@@ -1,16 +1,16 @@
-export interface Produkt {
+export interface Product {
   id: number;
-  nazwa: string;
-  cena: number;
-  opis: string;
+  name: string;
+  price: number;
+  desc: string;
 }
 
-export interface KoszykProdukt extends Produkt {
+export interface BasketItems extends Product {
   quantity: number;
 }
 
-export const PIERWSZE_PRODUKTY: Produkt[] = [
-  { id: 1, nazwa: "Klwaiatura", cena: 249, opis: "" },
-  { id: 2, nazwa: "Myszka", cena: 99, opis: "" },
-  { id: 3, nazwa: "Słuchawki", cena: 349, opis: "" },
+export const FIRST_PRODUCTS: Product[] = [
+  { id: 1, name: "Klwaiatura", price: 249, desc: "" },
+  { id: 2, name: "Myszka", price: 99, desc: "" },
+  { id: 3, name: "Słuchawki", price: 349, desc: "" },
 ];
